@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《唤醒心中的巨人》精读提炼 · 互动卡片站</title>
+<style>
+  :root{
+    --bg:#0d0f1a;--bg2:#141728;--card:#1b1f35;--card2:#222842;
+    --gold:#f5b942;--gold2:#ffd479;--txt:#ececf2;--muted:#9aa0bd;
+    --line:rgba(245,185,66,.25);--accent:#7c5cff;--green:#3ddc97;--shadow:0 10px 40px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"PingFang SC","Microsoft YaHei",-apple-system,system-ui,sans-serif;
+    background:radial-gradient(1200px 600px at 70% -10%,#241b3f 0%,transparent 55%),
+               radial-gradient(900px 500px at 10% 0%,#1a2440 0%,transparent 50%),var(--bg);
+    color:var(--txt);line-height:1.7;padding-bottom:60px;}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:99;transition:width .1s}
+  .hero{max-width:1100px;margin:0 auto;padding:70px 24px 40px;text-align:center}
+  .badge{display:inline-block;font-size:13px;letter-spacing:2px;color:var(--gold2);
+    border:1px solid var(--line);padding:6px 16px;border-radius:30px;margin-bottom:22px;background:rgba(245,185,66,.06)}
+  .hero h1{font-size:clamp(30px,6vw,52px);font-weight:800;letter-spacing:1px;
+    background:linear-gradient(120deg,#fff 20%,var(--gold2) 60%,var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.25}
+  .hero .en{margin-top:10px;color:var(--muted);font-size:15px;letter-spacing:1px}
+  .hero .by{margin-top:18px;font-size:16px}.hero .by b{color:var(--gold2)}
+  .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .stat{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px 26px;min-width:130px;box-shadow:var(--shadow)}
+  .stat .n{font-size:34px;font-weight:800;color:var(--gold2);line-height:1}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:6px}
+  .nav{max-width:1100px;margin:30px auto 0;padding:14px 24px;position:sticky;top:0;z-index:50;
+    background:rgba(13,15,26,.82);backdrop-filter:blur(10px)}
+  .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .tab{flex:1;max-width:220px;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:var(--card);
+    color:var(--muted);padding:13px 10px;border-radius:14px;font-size:15px;font-weight:600;transition:.25s;text-align:center}
+  .tab .ic{font-size:18px;margin-right:6px}
+  .tab:hover{color:var(--txt);border-color:var(--line)}
+  .tab.active{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1300;border-color:transparent;box-shadow:0 8px 24px rgba(245,185,66,.35)}
+  .section{max-width:1100px;margin:34px auto;padding:0 24px;display:none;animation:fade .4s ease}
+  .section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .sec-head{margin-bottom:22px}.sec-head h2{font-size:26px;font-weight:800}
+  .sec-head .sub{color:var(--muted);margin-top:6px;font-size:14px}
+  .sec-head .bar{width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .point{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px 18px 18px 60px;position:relative;transition:.25s}
+  .point:hover{border-color:var(--line);box-shadow:var(--shadow)}
+  .point .num{position:absolute;left:14px;top:16px;width:32px;height:32px;border-radius:9px;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .point h3{font-size:16px;font-weight:700;color:var(--gold2);display:flex;align-items:center;gap:8px;cursor:pointer;flex-wrap:wrap}
+  .point h3 .tag{font-size:11px;font-weight:600;color:var(--accent);background:rgba(124,92,255,.14);border:1px solid rgba(124,92,255,.3);padding:2px 8px;border-radius:20px;cursor:pointer}
+  .point p{font-size:13.5px;color:var(--muted);line-height:1.65;margin-top:7px}
+  .case{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .case .inner{margin-top:12px;padding:14px 16px;background:rgba(124,92,255,.08);border:1px solid rgba(124,92,255,.22);border-radius:12px;font-size:13px;color:#cfd3ec;line-height:1.7}
+  .case .inner b{color:var(--gold2)}
+  .case .inner .cl{font-size:11px;color:var(--accent);letter-spacing:1px;margin-bottom:6px;display:block}
+  .more{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold2);cursor:pointer;
+    background:rgba(245,185,66,.12);border:1px solid var(--line);padding:5px 14px;border-radius:20px;transition:.2s}
+  .more:hover{background:rgba(245,185,66,.22)}
+  .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  .quote{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:26px 24px 22px;position:relative;overflow:hidden;transition:.25s}
+  .quote:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:var(--shadow)}
+  .quote .mark{position:absolute;right:18px;top:-6px;font-size:90px;color:rgba(245,185,66,.12);font-family:Georgia,serif;line-height:1}
+  .quote .zh{font-size:19px;font-weight:700;line-height:1.55;color:#fff;position:relative;z-index:1}
+  .quote .en{margin-top:14px;font-size:13px;color:var(--muted);font-style:italic;line-height:1.6;border-left:2px solid var(--line);padding-left:12px}
+  .quote .copy{margin-top:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--gold2);background:rgba(245,185,66,.1);border:1px solid var(--line);padding:5px 12px;border-radius:20px;transition:.2s}
+  .quote .copy:hover{background:rgba(245,185,66,.2)}
+  .methods{display:flex;flex-direction:column;gap:14px}
+  .method{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;transition:.25s}
+  .method:hover{border-color:var(--line)}
+  .method .head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+  .method .idx{flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#a78bff);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .method .ttl{font-size:16px;font-weight:700;flex:1}.method .ttl small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+  .method .arrow{color:var(--muted);transition:.3s;font-size:18px}
+  .method.open .arrow{transform:rotate(180deg);color:var(--gold2)}
+  .method .body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .method .body .inner{padding:4px 20px 22px 72px}
+  .method ol{margin:0;padding-left:18px}.method li{font-size:13.5px;color:var(--muted);margin-bottom:9px;line-height:1.6}
+  .method li b{color:var(--txt)}
+  .opcase{margin-top:14px;padding:13px 15px;background:rgba(61,220,151,.07);border:1px solid rgba(61,220,151,.25);border-radius:12px;font-size:13px;color:#cdeede;line-height:1.7}
+  .opcase .ocl{font-size:11px;color:var(--green);letter-spacing:1px;margin-bottom:6px;display:block}
+  .rand{max-width:1100px;margin:30px auto 0;padding:0 24px;text-align:center}
+  .rand button{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1300;border:none;padding:13px 28px;border-radius:30px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(245,185,66,.3);transition:.2s}
+  .rand button:hover{transform:translateY(-2px)}
+  #randOut{margin-top:18px;font-size:18px;font-weight:700;color:var(--gold2);min-height:26px}
+  .footer{max-width:1100px;margin:50px auto 0;padding:30px 24px;text-align:center;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:13px}
+  .footer .big{font-size:17px;color:var(--txt);font-style:italic;max-width:760px;margin:0 auto 14px;line-height:1.7}
+
+  /* 详情页 */
+  #detail{position:fixed;inset:0;background:rgba(8,9,16,.97);backdrop-filter:blur(6px);z-index:200;
+    display:none;overflow-y:auto;animation:fade .35s ease}
+  #detail.show{display:block}
+  .dwrap{max-width:820px;margin:0 auto;padding:30px 24px 80px}
+  .dback{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--gold2);
+    background:rgba(245,185,66,.1);border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-size:14px;font-weight:600;margin-bottom:22px;transition:.2s}
+  .dback:hover{background:rgba(245,185,66,.22)}
+  .dhead{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+  .dhead .dnum{flex:none;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .dhead h2{font-size:clamp(22px,5vw,30px);font-weight:800;color:var(--gold2)}
+  .dlink{font-size:13px;color:var(--accent);margin:6px 0 22px}
+  .dblock{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+  .dblock h4{font-size:15px;font-weight:700;color:var(--gold2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .dblock h4 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .dblock p{font-size:14px;color:#d4d8ee;line-height:1.85}
+  .dblock p b{color:#fff}
+  .dtake{background:linear-gradient(160deg,rgba(61,220,151,.1),rgba(61,220,151,.04));border:1px solid rgba(61,220,151,.3)}
+  .dtake h4{color:var(--green)}
+  .dtake h4 .dot{background:var(--green)}
+  .dnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+  .dnav button{flex:1;cursor:pointer;background:var(--card);border:1px solid rgba(255,255,255,.1);color:var(--muted);
+    padding:12px;border-radius:12px;font-size:13px;transition:.2s}
+  .dnav button:hover{color:var(--txt);border-color:var(--line)}
+  .dnav button:disabled{opacity:.3;cursor:not-allowed}
+  .dnav .prev{text-align:left}.dnav .next{text-align:right}
+  /* 打卡 */
+  .ckstats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .ckstat{flex:1;min-width:120px;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:18px;text-align:center;box-shadow:var(--shadow)}
+  .ckstat .n{font-size:30px;font-weight:800;color:var(--gold2);line-height:1}
+  .ckstat .l{font-size:13px;color:var(--muted);margin-top:6px}
+  .ckactions{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .ckall{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1300;border:none;padding:11px 20px;border-radius:30px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(245,185,66,.25)}
+  .ckall:hover{transform:translateY(-2px)}
+  .ckreset{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,.15);padding:11px 18px;border-radius:30px;font-size:13px;cursor:pointer}
+  .ckreset:hover{color:var(--txt)}
+  .cklist{display:flex;flex-direction:column;gap:12px}
+  .ckcard{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px 18px;transition:.25s}
+  .ckcard:hover{border-color:var(--line)}
+  .cktop{display:flex;align-items:center;gap:12px}
+  .ckidx{flex:none;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#a78bff);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .ckttl{flex:1;font-size:15px;font-weight:700}
+  .ckttl small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+  .ckbtn{flex:none;border:1px solid var(--line);background:rgba(245,185,66,.1);color:var(--gold2);padding:9px 18px;border-radius:30px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+  .ckbtn:hover{background:rgba(245,185,66,.22)}
+  .ckbtn.done{background:rgba(61,220,151,.15);border-color:rgba(61,220,151,.4);color:var(--green)}
+  .ckdots{display:flex;gap:6px;margin-top:12px}
+  .ckdots .dot{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.08)}
+  .ckdots .dot.on{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+  .cktip{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+  @media(max-width:560px){.stat{min-width:100px;padding:14px}.point,.quote{padding-left:18px}.point .num{position:static;margin-bottom:10px}.method .body .inner{padding-left:20px}.dhead .dnum{width:38px;height:38px;font-size:17px}.ckttl small{font-size:11px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="badge">个 人 成 长 · 精 读 提 炼</div>
+  <h1>《唤醒心中的巨人》</h1>
+  <div class="en">AWAKEN THE GIANT WITHIN</div>
+  <div class="by">作者 <b>托尼·罗宾斯</b>（Tony Robbins）｜ 1991 经典版</div>
+  <div class="stats">
+    <div class="stat"><div class="n">20</div><div class="l">核心精华（点开看详细案例）</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">中英金句</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">落地方法（含实操）</div></div>
+  </div>
+</header>
+
+<nav class="nav"><div class="tabs">
+  <div class="tab active" data-tab="essence"><span class="ic">🔥</span>精华 20 条</div>
+  <div class="tab" data-tab="quotes"><span class="ic">💬</span>金句 10 句</div>
+    <div class="tab" data-tab="methods"><span class="ic">🛠</span>落地方法 10 个</div>
+    <div class="tab" data-tab="checkin"><span class="ic">📅</span>每日打卡</div>
+  </div></nav>
+
+<section class="section active" id="essence">
+  <div class="sec-head"><h2>书中精华 20 条</h2>
+    <div class="sub">点击「📖 书中案例」展开简介，再点「查看完整案例 →」跳转单独详情页看详细经过</div><div class="bar"></div></div>
+  <div class="grid" id="essenceGrid"></div>
+</section>
+
+<section class="section" id="quotes">
+  <div class="sec-head"><h2>书中金句 10 句</h2>
+    <div class="sub">英文原文可溯源，中文为对应译法 · 点击「复制」可存到笔记</div><div class="bar"></div></div>
+  <div class="quotes" id="quotesGrid"></div>
+</section>
+
+<section class="section" id="methods">
+  <div class="sec-head"><h2>可落地的 10 个方法</h2>
+    <div class="sub">点击展开操作步骤，每个方法都附「实操案例」</div><div class="bar"></div></div>
+  <div class="methods" id="methodsList"></div>
+</section>
+
+<section class="section" id="checkin">
+  <div class="sec-head"><h2>每日打卡 · 离线保存</h2>
+    <div class="sub">数据存在你浏览器本地（localStorage），离线可用、关页不丢。每天点一下，把方法养成习惯。</div>
+    <div class="bar"></div></div>
+  <div class="ckstats" id="ckStats"></div>
+  <div class="ckactions">
+    <button class="ckall" onclick="checkAllToday()">✅ 今日全部完成</button>
+    <button class="ckreset" onclick="resetAll()">↺ 清空记录</button>
+  </div>
+  <div class="cklist" id="ckList"></div>
+  <div class="cktip">提示：换浏览器或清缓存会丢失记录；想长期保存可把本 HTML 文件留在常用设备。</div>
+</section>
+
+<div class="rand"><button onclick="showRandom()">🎲 抽一句今天的金句</button><div id="randOut"></div></div>
+
+<footer class="footer">
+  <div class="big">「你的命运，是在你做出决定的那一刻被塑造的。」</div>
+  本文档提炼自《唤醒心中的巨人》原著及权威书评/语录库 · 仅供个人成长学习使用<br>
+  建议：读完不行动 = 白读，每学一个方法至少实践 30 天。
+</footer>
+
+<!-- 详情页 -->
+<div id="detail"><div class="dwrap" id="dwrap"></div></div>
+
+<script>
+/* ========== 数据：精华 + 简要 + 详细案例 ========== */
+const essence=[
+ {t:"决策塑造命运",b:"真正改变人生的不是条件，而是「决定」。命运在做出决定的那一刻被塑造。",
+  s:"罗宾斯自述：曾做 janitor（看门人）、蜗居狭小公寓、婚姻破裂，后在一个清晨「做出真正的决定」切断退路，人生转向。",
+  bg:"罗宾斯在书中开篇就对比了自己的过去与现在：早年是挣扎求生的穷小子，做过看门人，住过狭小的公寓，经历过婚姻破裂与财务崩溃；而写书时，他已能乘直升机抵达 seminars、面对数千名听众。这种天壤之别的拐点，不是某个外部机遇，而是他「决定」不再忍受现状的那一刻。",
+  proc:"他描述那个转折清晨——没有奇迹发生，只是他在内心做了一次「真正的决定」：明确自己要成为什么样的人、要达成什么，并<b>主动切断所有退路</b>（不再给自己留「实在不行就回去打工」的备选）。此后每一个选择都围绕这个决定展开，人生轨迹随之改写。",
+  pr:"对应「决策塑造命运」：罗宾斯区分了「愿望」与「决定」。愿望是「我希望」，决定是「我承诺且斩断其他可能」。改变的起点往往不是能力，而是那一个不留后路的瞬间决定。",
+  ins:"多数人停在被动态度——等条件变好再行动。但命运是被「决定」而非「处境」塑造的。想改变，先问自己：我是否真的「决定」了，还是只是「想要」？",
+  ap:"今晚写下一件你一直「想要」却没行动的事，把它从「我希望」改成「我决定」，并列出你为此要<b>放弃的其他选项</b>（制造不可回头感）。"},
+
+ {t:"痛苦与快乐原理",b:"人类一切行为都由「逃避痛苦、追求快乐」驱动，掌控它就掌控人生。",
+  s:"书中经典·药物滥用三组对照研究：组1靠外力、组2靠内力都易复吸；组3用热爱事业替代旧快感，8年+未复吸。",
+  bg:"在讲解 NAC（神经联想调节）时，罗宾斯引用了一项针对药物滥用者的长期对照研究，用来证明「为什么大多数人戒不掉坏习惯」以及「什么才能真正让人持久改变」。",
+  proc:"<b>第一组</b>靠法律等<b>外部压力</b>强制戒毒，一旦出狱失去外部制裁，立刻复吸；<b>第二组</b>靠<b>内在动力</b>，最长约坚持 2 年，但遇到高压时因没有替代的快乐来源，仍会复吸；<b>第三组</b>则找到了<b>有意义的关系与热爱的事业</b>，用新的、同等甚至更大的快乐替代了旧快感，结果 8 年以上保持清醒。",
+  pr:"对应「痛苦与快乐原理」：行为的真正驱动力是 pain（逃避）与 pleasure（追求）。只靠「痛苦」（惩罚/内疚）压不住习惯，必须同时提供新的「快乐」替代——这正是 NAC 的核心。",
+  ins:"想戒掉一个习惯却总失败？很可能你只用了「责备/恐惧」，却没给它一个能带来同等满足的替代方案。改变 = 旧行为链关联痛苦 + 新行为链关联快乐。",
+  ap:"挑一个想改的习惯，画两栏：左栏写「不改变的痛」（要具体、有画面），右栏写「新行为带来的乐」（同等或更爽）。每次想放弃时，重读这两栏，把快乐锚定住。"},
+
+ {t:"提高标准是改变起点",b:"任何真心想改变，第一步就是提高对自己的要求标准。",
+  s:"书中示范：罗宾斯让学员写下「我绝不再容忍的 X 件事」，标准一提高，原本能忍的行为突然无法忍受。",
+  bg:"罗宾斯强调，大多数人「知道该怎么做」却不变，根因是<b>标准太低</b>。标准（standard）是你给自己设的下限，它决定了你接受什么、拒绝什么。",
+  proc:"他在 seminars 上让学员拿出纸，写下：<b>「我绝不再容忍的 X 件事」</b>（比如被随意对待、敷衍交付、自我贬低）。当这些标准被明文写下来，原本「能凑合」的行为会突然变得无法接受——因为你已经告诉自己「这不在我的底线之上」。改变的动力不是来自「应该」，而是来自「我绝不接受」。",
+  pr:"对应「提高标准是改变起点」：标准决定了你的行为基线。没有标准，就没有「不可接受」，自然也没有改变的必要。",
+  ins:"你不是在「缺乏方法」，你是在「容忍太多」。先把底线画清楚，行动会自然跟上。",
+  ap:"写下 3 条「我绝不再容忍」并贴在显眼处。下次触碰底线时，不要自责，只问：「这违背了我哪条标准？」然后立刻停止或修正。"},
+
+ {t:"信念是行动的催化剂",b:"你真正相信的事，会以确定性推动你持续行动，形成自我实现的预言。",
+  s:"书中论点：培养「绝对确定感」的强大信念，几乎能完成他人认为不可能之事，信念是自我实现的预言。",
+  bg:"罗宾斯把信念定义为「对事物真实性的确信程度」。他强调，信念不是事实，而是你「选择相信」的心理状态，但它会直接决定你敢不敢行动。",
+  proc:"他举例：当一个人培养出「我绝对能做到」的确定感，面对困难时会持续行动而非退缩；而「我可能不行」的怀疑，会在第一步就消耗能量。信念像过滤器——你信「世界危险」，就只看见危险；你信「办法总比困难多」，就总能找到路。<b>行动创造结果，结果反过来加固信念</b>，形成自我实现预言。",
+  pr:"对应「信念是行动的催化剂」：信念不直接改变现实，但改变你<b>是否行动</b>，而行动才是现实改变的源头。",
+  ins:"别等「有把握」才行动。多数限制你的不是能力，而是「我不行」的默认信念。先假装相信，用行动验证，信念会追上来。",
+  ap:"挑一件拖延的事，写下「我已经具备做成它的 3 个条件」，每天晨读一遍，用「确定感」替代「怀疑感」后再行动。"},
+
+ {t:"NAC 神经联想调节",b:"用系统方法重连神经通路，打断旧模式、建立新行为，实现持久改变。",
+  s:"书中六步法：定义结果→创造杠杆→打断旧模式→建立新替代→条件化→测试。详见方法 1 实操案例。",
+  bg:"NAC（Neuro-Associative Conditioning，神经联想调节）是全书的方法论核心。罗宾斯认为，习惯是「神经联想」——某个线索自动触发某种情绪与行为。要改习惯，就得重连这条神经通路。",
+  proc:"以「戒烟」为例示范六步：①<b>定义结果</b>（明确要成为不吸烟者）；②<b>创造杠杆</b>（把吸烟之痛、不吸烟之乐强烈关联，越过痛苦阈值）；③<b>打断旧模式</b>（想点时用冷水脸/拍手等物理打断）；④<b>建立新替代</b>（用给朋友写 check-in 信替代社交属性）；⑤<b>条件化新模式</b>（连续 21 天+即时奖励固化）；⑥<b>测试</b>（模拟诱惑场景检验是否仍动摇）。",
+  pr:"对应「NAC 神经联想调节」：持久改变不是靠意志力硬扛，而是系统性地重连大脑的习惯回路。",
+  ins:"意志力是消耗品，神经重连是永久品。与其「忍」，不如用 NAC 把旧回路「改写」成新回路。",
+  ap:"按六步法挑一个习惯实操（详见「方法 1 · NAC 五步改变法」的实操案例），重点别跳过 ④建立替代——没有替代，旧习惯一定会回潮。"},
+
+ {t:"三个核心决定",b:"每刻你都在决定：关注什么 / 赋予意义 / 采取什么行动。",
+  s:"书中经典·孪生兄弟：同由酗酒父亲养大，一个成酒鬼、一个滴酒不沾，差别只在「赋予经历什么意义」。",
+  bg:"罗宾斯提出，人每时每刻都在做三个决定，它们共同塑造了你的现实：①关注什么；②这件事<b>意味着</b>什么；③我要采取什么行动。其中「赋予意义」是最容易被忽略、却最致命的一个。",
+  proc:"他讲了那对<b>孪生兄弟</b>的故事：两人由同一个酗酒、暴力的父亲养大。成年后，一个成了酒鬼，他的解释是「有这样父亲，你能指望什么？」（把父亲当成自己堕落的借口）；另一个滴酒不沾，他的解释是「有这样父亲，我怎能不……努力活出不一样的人生？」（把父亲当成必须奋起的反向动力）。<b>同样的经历，不同的「意义决定」，造就了截然不同的人生。</b>",
+  pr:"对应「三个核心决定」：处境不可控，但「关注什么、赋予什么意义、采取什么行动」这三个决定永远在你手里。",
+  ins:"当你说「都是因为 XX，我才这样」，先停一下——你是在把人生交给了「别人/环境对你的意义定义」。换一个意义，人生就换了剧本。",
+  ap:"下次遇到糟心事，刻意做第二个决定：写下「这件事还能意味着什么（积极/成长版）？」强制自己至少给出一个不同解读。"},
+
+ {t:"情绪是可以掌控的",b:"生活质量不取决于发生的事，而取决于你对事的反应。",
+  s:"书中示范·改写负面记忆：把愤怒回忆当电影倒放、变卡通、变色≥12次，原痛苦链接被切断。",
+  bg:"罗宾斯把情绪称为「行动信号」而非「事实」。他认为情绪是神经联想的产物，既然是「联想」就可以被重新编码——你不是情绪的奴隶。",
+  proc:"他教了一个具体技术：当你被某段痛苦/愤怒记忆困扰，闭上眼把它当成<b>一部电影</b>在脑中播放，然后主动操作它——把它<b>倒放</b>、变成<b>卡通人物</b>、加快或减慢、改变颜色，重复至少 12 次。原本让你愤怒的画面，经过反复「戏弄」，其与负面情绪的链接被切断，再想起时情绪强度大幅下降。",
+  pr:"对应「情绪可掌控」：情绪是对事件的「反应/解读」，不是事件本身。通过重编码记忆与解读，你能主动调节状态。",
+  ins:"别再说「他让我很生气」。是他做了事，而你「选择」了生气的解读。解读权在你。",
+  ap:"被某件事反复刺痛时，用上面的「电影法」操作记忆 12 次，体会情绪从「尖锐」变「平淡」的过程。"},
+
+ {t:"生理影响心理",b:"改变姿势、呼吸、动作，能瞬间切换情绪与状态。",
+  s:"书中招牌·火行 Firewalk：学员赤脚过红炭，靠姿势呼吸切入资源状态，证明身体先动、情绪随后。",
+  bg:"罗宾斯是「身心一体」的坚定信徒。他常说：你不需要先「感觉对了」才行动，你可以先<b>动身体</b>，情绪会跟上来。",
+  proc:"他最著名的示范是 <b>Firewalk（火行）</b>：让成百上千名学员赤脚走过烧得通红的木炭（约几百度）。秘诀不是「不怕」，而是在上场前调整<b>生理状态</b>——挺胸抬头、有力的呼吸、加快步伐、大声呐喊，进入他所说的「资源状态（resourceful state）」。当身体进入这个状态，恐惧被生理性的自信覆盖，人就能踏过去。下场后很多人发现：连炭火都敢踩，还有什么不敢做？",
+  pr:"对应「生理影响心理」：状态 = 生理 + 焦点 + 语言。其中生理是最快、最可控的开关。",
+  ins:"低落时别等「心情好点再说」。先站起来、挺胸、深呼吸、走两步——身体会替你把状态拉回来。",
+  ap:"下次紧张/低落，做 2 分钟「能量姿势」（双手叉腰抬头）+ 5 次腹式深呼吸，体会状态切换。"},
+
+ {t:"问题塑造现实",b:"你向自己提的问题，决定了注意力和情绪走向。",
+  s:"书中示范：情绪低落时改问「有什么好的一面？」「能学到什么？」，用赋能问题替换反刍思维。",
+  bg:"罗宾斯有句核心句：「你生活的品质，直接反映在你向自己提出的问题的品质。」问题像聚光灯，照到哪里，你的注意力就锁在哪里。",
+  proc:"他对比两类人：失败者反复问「为什么总是我？」「我为什么这么糟？」——这些问题只会把注意力引向无助，越问越丧；而高手问「这件事有什么好的一面？」「我能从中学到什么？」「此刻最小的一步行动是什么？」——这些问题把注意力导向<b>解决与成长</b>。大脑会忠实地去回答你提出的问题，所以问什么，就得到什么。",
+  pr:"对应「问题塑造现实」：问题决定注意力，注意力决定情绪与行为，行为决定结果。",
+  ins:"你不是在「想太多」，你是在「问错了问题」。把「为什么这么惨」换成「怎么办」，大脑立刻从受害者模式切到解题模式。",
+  ap:"准备 3 个「赋能问题」写在便签（如上面三问），情绪下滑时强制自己依次回答，不回答完不许停。"},
+
+ {t:"语言塑造体验",b:"贴在某个经历上的词，会成为你的体验；换词即换感受。",
+  s:"书中示范：把「我必须」换「我选择」，「这是灾难」换「这是挑战」，换词即换感受。",
+  bg:"罗宾斯说：「我们附加在体验上的词语，成为了我们的体验。」语言不是对现实的「描述」，它本身就是现实的一部分——换个词，体验就变了。",
+  proc:"他举了日常自语的改造：把「我<b>必须</b>加班」换成「我<b>选择</b>先把项目推进」，被动感变成主动感；把「这是个<b>灾难</b>」换成「这是个<b>挑战</b>」，恐慌变成兴奋；把「我好<b>崩溃</b>」换成「我需要<b>充电</b>」，耗竭感变成可被满足的需求。仅仅是词汇替换，生理与情绪反应就不同。",
+  pr:"对应「语言塑造体验」：词语触发神经联想，决定你「感受」到什么。",
+  ins:"留意你的口头禅——「烦死了」「没办法」「完蛋了」这些词正在悄悄塑造你消极的现实。",
+  ap:"建一张「削弱词→赋能词」替换表贴桌上，一周内刻意替换，观察情绪的细微变化。"},
+
+ {t:"价值观是内部指南针",b:"核心价值观指导所有决策，行动与价值观对齐才有满足感。",
+  s:"书中方法：列 10 个价值强制排前 3，检查时间分配是否一致，不一致就调整日程。",
+  bg:"罗宾斯认为，价值观是你判断「什么重要」的内在标准。多数人从未认真排过序，于是在冲突时随波逐流，内耗不断。",
+  proc:"他给的方法：①列出你最看重的 10 个价值（家庭、自由、成长、健康、财富……）；②<b>强制排出前 3 名</b>（必须取舍，不能都要）；③回头检查——本周你的时间、精力、金钱，是否真的花在这前 3 上？④若不一致（比如嘴上说家庭第一却天天加班到半夜），就调整日程，让行动「对齐」价值观。对齐时，人会有深层的满足感；错位时，再成功也空虚。",
+  pr:"对应「价值观是内部指南针」：价值观不清晰，决策就靠本能和外界，永远内耗。",
+  ins:"你不是「忙得没方向」，你是「没排过序」。排完前 3，很多纠结会瞬间消失。",
+  ap:"本周末做价值观排序 + 时间审计，找出错位项，下周直接改日程（详见「方法 7」实操案例）。"},
+
+ {t:"身份是底层操作系统",b:"你是谁，决定你相信什么、做什么；重塑身份即解锁潜能。",
+  s:"书中示范：把身份从「我不善演讲的人」重定义为「能影响听众的人」，信念行为结果随之改变。",
+  bg:"罗宾斯把「身份（identity）」放在信念之上——它是你对自己「是什么人」的根本定义，是所有行为的源头操作系统。",
+  proc:"他让学员做练习：不要只设目标（「我要戒烟」），而要重定义<b>身份</b>（「我是一个不吸烟者」）。当一个人说「我在戒烟」，潜台词是「我仍是吸烟者，正在克制」；而说「我是不吸烟者」，行为自然与之匹配，无需克制。同理，把「我是个不善演讲的人」改成「我是一个能影响听众的人」，身份变了，对应的信念、行为、结果会自然跟着变。",
+  pr:"对应「身份是底层操作系统」：改行为难，改身份易——因为人会本能地「活成」自己定义的样子。",
+  ins:"别只列「要做的事」，先定义「我要成为谁」。成为那个人，事自然就做了。",
+  ap:"选一个想改变领域，写一句「我是一个____的人」（用现在时、肯定句），每天自我确认，让身份先就位。"},
+
+ {t:"六大人类需求",b:"确定性、变化、重要性、爱与连接、成长、贡献——行为皆为满足需求。",
+  s:"书中逻辑：理解行为都在满足六大需求，用更高层需求（成长/贡献）替代低层需求，行为升级。",
+  bg:"罗宾斯提出，所有人行为背后都在满足六种需求：①确定性/安全感 ②变化/新鲜感 ③重要性/被需要 ④爱与连接 ⑤成长 ⑥贡献。前四种偏「个人」，后两种偏「超越自我」。",
+  proc:"他用这个框架解释「看似负面」的行为：一个加入帮派、惹事的少年，本质不是在「学坏」，而是在满足<b>重要性</b>（被敬畏）与<b>爱与连接</b>（团伙归属感）。如果只用说教压制，他还会找别的渠道。真正的解决是：帮他用更高层需求（成长、贡献）去满足同样的「重要性」——比如通过竞技、公益获得被需要感。行为变了，但需求被满足了。",
+  pr:"对应「六大人类需求」：你无法消灭需求，只能引导它用更高层的方式被满足。",
+  ins:"你或他人有「上不了台面」的执念？别急着否定，先看它满足了哪个需求，再找个更高级的满足方式。",
+  ap:"挑一个自己改不掉的行为，问「它在满足我六大需求里的哪一条？」然后设计一个更高层的替代满足方式。"},
+
+ {t:"愿景即灯塔",b:"清晰生动的未来画面，是驱动决策与行动的内在动力源。",
+  s:"书中原理：大脑分不清生动想象与真实经历，创造带情绪的未来愿景，像灯塔引导行动。",
+  bg:"罗宾斯引用一个关键原理：<b>大脑分不清「生动想象的画面」与「真实经历」</b>。所以你想象的成功越清晰、越带情绪，大脑就越把它当成「已发生」，从而自动调动资源去实现它。",
+  proc:"他教人创造一个「引人入胜的未来（compelling future）」：不是模糊的「我要变好」，而是具体、有画面、有情绪的目标——比如「三年后站在台上演讲，台下的人因我的话而改变，我感到沸腾的成就感」。每天在脑中「播放」这个画面并注入情绪，它就像灯塔，让你在做日常选择时自动朝它靠拢，遇到诱惑时也更容易拒绝。",
+  pr:"对应「愿景即灯塔」：没有生动愿景，决策就没有方向标，容易被人牵着走。",
+  ins:"「随缘」不是洒脱，是没灯塔。先画出你想要的画面，导航系统才会启动。",
+  ap:"写一段「未来成功画面」的 200 字描述，每天闭眼想象 2 分钟并注入情绪，坚持 30 天。"},
+
+ {t:"习惯塑造命运",b:"日常微小习惯长期累积，构成你的人生结果。",
+  s:"书中示范·锻炼强化：首次锻炼后立即奖励，把快乐联入新通路，间歇式强化最有效。",
+  bg:"罗宾斯认同「我们是我们反复做的事」。他特别强调：习惯的改变靠<b>强化（reinforcement）</b>——任何被持续强化的模式都会变成自动反应，没被强化的会消散。",
+  proc:"以「每天锻炼」为例：目标定下后，<b>第一次</b>完成就立刻给奖励（小礼物/自我赞美），把「快乐」联入这条新神经通路。他还指出，<b>间歇式、不可预测的强化</b>（偶尔的「大奖」）比每次固定奖励更有效——就像赌博机让人上瘾的机制，变化的不定额奖励最牢靠。持续做，习惯从「需要意志力」变成「不做反而难受」。",
+  pr:"对应「习惯塑造命运」：命运不是某个大事件，而是无数微小习惯的复利结果。",
+  ins:"别小看「每天 1%」。你讨厌的现状，是过去习惯的复利；你想要的未来，也要靠新习惯的复利。",
+  ap:"选一个微习惯（如每天读 10 页），完成后立刻给自己一个确定的小奖励，用「快乐强化」把它养牢。"},
+
+ {t:"杠杆原理",b:"改变需要强大的「理由」——把不改变之痛与新行为之乐强烈关联。",
+  s:"书中要点：仅靠「应该改变」不够，必须越过痛苦阈值——写下不改变之痛与改变之乐并强烈关联。",
+  bg:"在 NAC 第二步「创造杠杆（leverage）」里，罗宾斯提出：改变需要足够的<b>急迫感</b>，而急迫感来自「理由够不够痛」。多数人「想改变」却不动，是因为理由还停在「应该」，没到「不得不」。",
+  proc:"他区分了两类杠杆：<b>外部杠杆</b>（别人逼、 deadline 逼）不持久；<b>内部杠杆</b>（你真正在乎的价值被触犯）才持久。方法是：把「不改变」的后果写得极具体、极痛（如「再过五年还是这副样子，孩子看不起我」），把「改变」的快乐写得极诱人（如「掌控人生的自由感」），让痛与乐的落差<b>越过痛苦阈值</b>——那一刻，改变从「可选」变成「必须」。",
+  pr:"对应「杠杆原理」：没有足够杠杆，任何方法都撑不过三天；杠杆够大，方法笨也能成。",
+  ins:"你不是「懒」，你是「痛得不够」。把不改变的下场写具体，动力会自动涌出来。",
+  ap:"为你的目标写一段「最痛的不改变后果」+「最爽的改变收益」，每次动摇就读一遍，制造内部杠杆。"},
+
+ {t:"打断限制性模式",b:"真正改变发生在「打断旧模式 + 立刻建立新替代」的瞬间。",
+  s:"书中示范·职场爆粗口：感觉要发火时站起来喊荒谬的话，用意外行为中断旧思考模式。",
+  bg:"罗宾斯说，旧习惯之所以牢固，是因为它是一套「自动回路」。要改，第一步不是「压住」，而是<b>物理上打断</b>这个回路——让大脑措手不及。",
+  proc:"他举了职场例子：有学员压力大时会对同事爆粗口。练习方法是：下次「感觉要发火」的瞬间，不压抑，而是<b>站起来大声说一句荒谬的话</b>（比如胡言乱语）。这个意外动作强行打断了原本「压力→愤怒→爆粗口」的自动链，旧通路因为被反复「扭曲」而弱化。配合 NAC 第四步建立新替代（如深呼吸后理性沟通），旧模式逐渐失效。",
+  pr:"对应「打断限制性模式」：打断 ≠ 忍耐。用意外动作让旧回路「断片」，才是真打断。",
+  ins:"想改一个自动反应（暴怒、拖延、吃零食）？别靠忍，设计一个「荒谬打断动作」，让它每次都失效。",
+  ap:"给你的某个坏习惯配一个「打断动作」（拍手/冷水脸/喊停），一出现苗头立刻执行，连续 21 天。"},
+
+ {t:"CANI 持续改进",b:"Constant And Never-ending Improvement——承诺永不停止的自我成长。",
+  s:"书中理念：不求一次大跨越，每周选一个小领域做持续不间断的改进，复利重塑人生。",
+  bg:"CANI 是罗宾斯奉行的核心信条：<b>Constant And Never-ending Improvement</b>（持续不间断的改进）。他不追求某天「彻底蜕变」，而是把成长当成日常节奏。",
+  proc:"他本人就是示范：从早期做 seminars，到不断迭代课程内容、拓展到商界教练、慈善（如 Feeding America 已提供数亿份餐食），几十年里每个领域都在「小步快跑式」进化。他认为，日本企业的「改善（Kaizen）」精神同样适用于个人——每周选一个小领域（沟通、健康、财务）做一点改进，不求大，但<b>永不停</b>。时间一拉长，复利效应惊人。",
+  pr:"对应「CANI 持续改进」：大的改变难坚持，小的改进容易做且能累积。",
+  ins:"别等「准备好大干一场」。今天比昨天好 1%，就赢了大多数人。",
+  ap:"每周日定一个「本周小改进点」（如「开会先听对方说完再开口」），周末复盘是否做到。"},
+
+ {t:"十大力量情绪",b:"不适、恐惧、勇气、自信、爱、感恩等情绪是行动信号，可主动培养。",
+  s:"书中清单：不适/恐惧(行动信号)/勇气/自信/爱/感恩/好奇/喜悦/决心/活力——每天睡前写下体验到哪3种。",
+  bg:"罗宾斯把情绪分成「被动反应」和「主动调用」。他列出十种「力量情绪（emotions of power）」，认为它们是资源，可以被刻意培养，而非等它自己来。",
+  proc:"十种力量情绪包括：<b>不适</b>（提醒你该改变）、<b>恐惧</b>（行动信号，不是退缩理由）、<b>勇气</b>、<b>自信</b>、<b>爱</b>、<b>感恩</b>、<b>好奇心</b>、<b>喜悦</b>、<b>决心</b>、<b>活力</b>。练习方法：每天睡前写下「今天我体验到了哪 3 种力量情绪」，并回忆具体场景。长期做，你会越来越敏锐地「捕捉」并主动创造这些情绪，而不是被焦虑、无聊等「弱势情绪」拖着走。",
+  pr:"对应「十大力量情绪」：情绪是工具。弱势情绪靠默认，力量情绪靠刻意练习。",
+  ins:"你不是「情绪化」，你是「只会默认情绪」。力量情绪像肌肉，练了才有。",
+  ap:"连续 30 天睡前写「今日 3 种力量情绪」，一个月后对比自己情绪词汇的丰富度。"},
+
+ {t:"改变从自己开始",b:"改变组织、公司、世界，都始于「改变自己」这一简单一步。",
+  s:"书中结语：所有外在改变都始于内在，想改变环境先改变自己回应环境的方式。",
+  bg:"全书结尾，罗宾斯把视角从个人拉到更大系统：无论是改变一段关系、一个团队还是社会，唯一你真正能控制的变量，是你自己。",
+  proc:"他指出一个常见陷阱：人总想「先改变别人/环境，我才会好」，于是把主动权交了出去。但他强调，当你先改变自己<b>回应环境的方式</b>——比如从指责变成承担、从抱怨变成解决——你周围的人会被你的状态「传染」，环境随之松动。改变组织、公司、世界，拆解到底，第一步永远是一个具体的「改变自己」。",
+  pr:"对应「改变从自己开始」：向外求变是幻觉，向内改变才是杠杆点。",
+  ins:"别再说「要是 TA 改了就好了」。你改了，关系就改了；你稳了，团队就稳了。",
+  ap:"挑一个让你头疼的关系/团队问题，列出「我能先改变的一个回应方式」，本周就试。"}
+];
+
+const quotes=[
+  {zh:"你的命运，是在你做出决定的那一刻被塑造的。",en:"It is in your moments of decision that your destiny is shaped."},
+  {zh:"决定你命运的，是你的决定，而不是你的处境。",en:"Know that it's your decisions, and not your conditions, that determine your destiny."},
+  {zh:"成功的秘诀，是学会利用痛苦与快乐，而非被它们利用。",en:"The secret of success is learning how to use pain and pleasure instead of having pain and pleasure use you."},
+  {zh:"你生活的品质，直接反映在你向自己提出的问题的品质上。",en:"The quality of your life is a direct reflection of the quality of the questions you are asking yourself."},
+  {zh:"任何真心想要改变的时候，你要做的第一件事，就是提高自己的标准。",en:"Any time you sincerely want to make a change, the first thing you must do is to raise your standards."},
+  {zh:"生活中，很多人知道该做什么，却很少有人真正去做自己知道的事。",en:"In life, lots of people know what to do, but few people actually do what they know."},
+  {zh:"真正的决定，是承诺达成某个结果，并斩断其他一切可能。",en:"Making a true decision means committing to achieving a result, and then cutting yourself off from any other possibility."},
+  {zh:"生命中大部分的恐惧，很少真的会发生。",en:"Most fears in life rarely come to fruition."},
+  {zh:"上帝的延迟，并非上帝的拒绝。",en:"God's delays are not God's denials."},
+  {zh:"掌控命运的三个决定：关注什么、赋予事物什么意义、采取什么行动去创造你想要的结果。",en:"The three decisions that control your destiny are: 1. what to focus on. 2. what things mean to you. 3. what to do to create the results you desire."}
+];
+
+const methods=[
+  {t:"NAC 五步改变法",s:"戒掉坏习惯 / 建立新习惯",steps:[
+    "<b>定义结果</b>：明确你想要的具体改变（如「每天 11 点前睡」）",
+    "<b>创造杠杆</b>：把「不改变之痛」和「改变之乐」强烈关联，越具体越好",
+    "<b>打断旧模式</b>：旧习惯出现时立刻用物理方式打断（拍手、冷水脸、大声喊停）",
+    "<b>建立新替代</b>：设计一个能获得同等满足的新行为立刻补上",
+    "<b>条件化新模式</b>：连续 21 天刻意重复，用奖励强化，直到成为自动反应"],
+   oc:"<b>实操·戒睡前刷手机：</b>①定义=23:00 前入睡；②杠杆=写「再刷=明天昏沉误事」之痛 +「早睡=神清气爽」之乐；③打断=手机放客厅充电，睡前不进卧室；④替代=躺下听 10 分钟白噪音；⑤条件化=连续 21 天，每早在日历打勾并给自己小奖励。"},
+  {t:"「绝不接受」清单",s:"提高标准",steps:[
+    "拿出一张纸，写下「我绝不再容忍的 X 件事」（如迟到、敷衍、自我贬低）",
+    "把它贴在显眼处，每次触碰底线就提醒自己",
+    "标准的提高，是改变的第一杠杆"],
+   oc:"<b>实操：</b>写下「我绝不再容忍：①会议迟到 ②临时敷衍交付 ③对自己说贬低的话」。贴在显示器边框，每当要触碰其中一条，立刻看见并叫停——三周后你会发现这些事「突然变得无法忍受」，标准已内化为本能。"},
+  {t:"决策三问",s:"每天校准方向",steps:[
+    "今天我<b>关注</b>什么？（避免被琐事劫持注意力）",
+    "我<b>赋予</b>眼前这件事什么意义？（受害者视角 vs 成长视角）",
+    "我要<b>采取</b>什么行动来创造想要的结果？"],
+   oc:"<b>实操：</b>每天早晨对着镜子/日程本写三行：①今天聚焦=推进 A 项目；②意义=这是展现能力的机会而非负担；③行动=上午完成方案初稿。下班前回看，没做到就问自己「哪个决定偏了」。"},
+  {t:"赋能提问法",s:"情绪自救",steps:[
+    "情绪低落时，用这些问题替换反刍思维",
+    "「这件事有什么我还没看到的好的一面？」",
+    "「我能从中学到什么？」",
+    "「此刻我能做的最小一步行动是什么？」",
+    "原理：高质量问题 → 高质量注意力 → 高质量情绪"],
+   oc:"<b>实操·被领导批评：</b>别问「我是不是很糟」。改问：①「反馈里哪一点我明天就能用上？」②「上次类似批评后我改了什么、结果如何？」③「现在能做的最小补救动作是什么？」——三问下来，委屈会变成具体行动清单。"},
+  {t:"生理状态调节",s:"30 秒切换状态",steps:[
+    "当陷入负面状态，立刻做：抬头挺胸",
+    "深呼吸 3 次",
+    "加快步伐走动、大笑出声",
+    "身体先动，情绪随后跟上——生理是改变状态最快的开关"],
+   oc:"<b>实操·重要会议前紧张：</b>提前 2 分钟去洗手间，做「能量姿势」（双手叉腰、抬头、挺胸）站 1 分钟 + 腹式深呼吸 5 次 + 用力握拳再松开 3 次。回到会场时，生理已把你切到「自信资源状态」。"},
+  {t:"pain-pleasure 杠杆重写",s:"重塑一个限制性信念",steps:[
+    "挑一个限制你的信念（如「我不擅长公开演讲」）",
+    "写下相信它的<b>痛苦代价</b>（错过机会、被人看轻……）",
+    "写下不信它的<b>快乐收益</b>（自信、晋升……）",
+    "反复强化对比，直到你「感觉」到必须改变，新信念自然扎根"],
+   oc:"<b>实操·重塑「我不擅长演讲」：</b>左栏写代价=「错过晋升、想法无人听见、被贴上内向无能标签」；右栏写收益=「被看见、影响团队方向、建立专业口碑」。每天早中晚各读一遍，两周后「必须突破」的紧迫感会压过恐惧，新信念自动扎根。"},
+  {t:"价值观排序对齐",s:"减少内耗",steps:[
+    "列出你最看重的 10 个价值（家庭、自由、成长、健康……）",
+    "强制排出<b>前 3 名</b>",
+    "检查本周时间分配是否与这 3 项一致？不一致就调整日程",
+    "行动与价值观对齐，是满足感的根源"],
+   oc:"<b>实操：</b>列出家庭/自由/成长/健康/财富/社交，排出前 3=家庭、成长、健康。复盘本周：发现连续加班挤掉运动和陪家人。下周固定 3 次 19:00 健身房 + 周日半天家庭日，内耗明显下降。"},
+  {t:"词汇重构法",s:"换词即换感受",steps:[
+    "建立「削弱词 → 赋能词」替换表",
+    "「我必须」→「我选择」",
+    "「我好崩溃」→「我需要充电」",
+    "「这是个灾难」→「这是个挑战」",
+    "说话方式改变，体验随之改变"],
+   oc:"<b>实操·写工作日记：</b>把「我必须加班赶报告，烦死了」改成「我选择先把报告推进，这样明天能轻松些」。把「项目要黄了，灾难」改成「项目有风险，正好练一把危机处理」。一周后，同样的工作量，焦虑感明显减轻。"},
+  {t:"十大力量情绪练习",s:"主动培养资源状态",steps:[
+    "罗宾斯提出可主动培养的情绪：不适、恐惧（行动信号）、勇气、自信、爱、感恩、好奇心、喜悦、决心、活力",
+    "每天睡前写下「今天我体验到哪 3 种力量情绪」",
+    "刻意练习「调用」它们"],
+   oc:"<b>实操：</b>睡前在手机备忘录写：「今天的力量情绪——感恩（同事主动帮我查数据）、好奇（学了新函数）、喜悦（晚饭和家人开玩笑）」。坚持一个月，你会越来越敏锐地「捕捉」并主动创造这些情绪。"},
+  {t:"CANI + 早晚仪式",s:"持续进化系统",steps:[
+    "<b>CANI</b>：每周选一个小领域做「持续不间断的改进」，不求大跨越，只求不停",
+    "<b>早仪式</b>：早晨 5 分钟设定当天焦点与状态",
+    "<b>晚仪式</b>：晚上 5 分钟复盘「今天 1% 进步在哪」",
+    "用仪式把成长变成不需要意志力的习惯"],
+   oc:"<b>实操：</b>早：5 分钟写「今天 1 个核心焦点 + 一句给自己打气的话」；晚：5 分钟写「今天 1% 进步：读了 10 页书 / 跑了 2 公里」。每周日翻看，把「持续小赢」做成可见的复利曲线。"}
+];
+
+/* ========== 渲染 ========== */
+const eg=document.getElementById('essenceGrid');
+essence.forEach((p,i)=>{
+  eg.insertAdjacentHTML('beforeend',
+   `<div class="point">
+      <div class="num">${i+1}</div>
+      <h3 onclick="toggleCase(this)">${p.t}<span class="tag" onclick="event.stopPropagation();toggleCase(this)">📖 书中案例</span></h3>
+      <p>${p.b}</p>
+      <div class="case"><div class="inner">
+        <span class="cl">CASE · 书中案例简介</span>${p.s}
+        <br><span class="more" onclick="event.stopPropagation();openDetail(${i})">查看完整案例 →</span>
+      </div></div>
+    </div>`);
+});
+
+const qg=document.getElementById('quotesGrid');
+quotes.forEach(q=>{
+  qg.insertAdjacentHTML('beforeend',
+   `<div class="quote">
+      <div class="mark">”</div>
+      <div class="zh">${q.zh}</div>
+      <div class="en">${q.en}</div>
+      <div class="copy" onclick="copyQuote(this,'${q.zh.replace(/'/g,"")}','${q.en.replace(/'/g,"")}')">📋 复制金句</div>
+    </div>`);
+});
+
+const ml=document.getElementById('methodsList');
+methods.forEach((m,i)=>{
+  const steps=m.steps.map(s=>`<li>${s}</li>`).join('');
+  ml.insertAdjacentHTML('beforeend',
+   `<div class="method">
+      <div class="head" onclick="toggleMethod(this)">
+        <div class="idx">${i+1}</div>
+        <div class="ttl">${m.t}<small>${m.s}</small></div>
+        <div class="arrow">▾</div>
+      </div>
+      <div class="body"><div class="inner"><ol>${steps}</ol>
+        <div class="opcase"><span class="ocl">实操案例</span>${m.oc}</div>
+      </div></div>
+    </div>`);
+});
+
+/* ========== 每日打卡（离线 localStorage） ========== */
+const CK_KEY='agw_checkins_v1';
+function loadCK(){try{return JSON.parse(localStorage.getItem(CK_KEY))||{}}catch(e){return {}}}
+function saveCK(o){localStorage.setItem(CK_KEY,JSON.stringify(o))}
+function fmt(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day}
+function todayStr(){return fmt(new Date())}
+function streakOf(dates){
+  const s=new Set(dates);let d=new Date();
+  if(!s.has(fmt(d))) d.setDate(d.getDate()-1);
+  let n=0;while(s.has(fmt(d))){n++;d.setDate(d.getDate()-1);}
+  return n;
+}
+function renderCheckin(){
+  const ck=loadCK();
+  const all=new Set();let todayCount=0;
+  methods.forEach((m,i)=>{const arr=ck[i]||[];arr.forEach(d=>all.add(d));if(arr.includes(todayStr()))todayCount++;});
+  const total=Object.values(ck).reduce((a,b)=>a+b.length,0);
+  const overall=streakOf([...all]);
+  document.getElementById('ckStats').innerHTML=
+    `<div class="ckstat"><div class="n">${overall}</div><div class="l">连续打卡天数</div></div>
+     <div class="ckstat"><div class="n">${todayCount}/${methods.length}</div><div class="l">今日已完成</div></div>
+     <div class="ckstat"><div class="n">${total}</div><div class="l">累计打卡次数</div></div>`;
+  const list=document.getElementById('ckList');list.innerHTML='';
+  methods.forEach((m,i)=>{
+    const arr=ck[i]||[];const doneToday=arr.includes(todayStr());const st=streakOf(arr);
+    let dots='';for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);dots+=`<span class="dot ${arr.includes(fmt(d))?'on':''}"></span>`;}
+    list.insertAdjacentHTML('beforeend',
+     `<div class="ckcard">
+        <div class="cktop">
+          <div class="ckidx">${i+1}</div>
+          <div class="ckttl">${m.t}<small>连续 ${st} 天 · 累计 ${arr.length} 次</small></div>
+          <button class="ckbtn ${doneToday?'done':''}" onclick="toggleCK(${i})">${doneToday?'✅ 已打卡':'☐ 打卡'}</button>
+        </div>
+        <div class="ckdots">${dots}</div>
+      </div>`);
+  });
+}
+function toggleCK(i){
+  const ck=loadCK();const arr=ck[i]||(ck[i]=[]);const t=todayStr();const idx=arr.indexOf(t);
+  if(idx>=0)arr.splice(idx,1);else arr.push(t);
+  saveCK(ck);renderCheckin();
+}
+function checkAllToday(){
+  const ck=loadCK();const t=todayStr();
+  methods.forEach((m,i)=>{const arr=ck[i]||(ck[i]=[]);if(!arr.includes(t))arr.push(t);});
+  saveCK(ck);renderCheckin();
+}
+function resetAll(){if(confirm('确定清空所有打卡记录？此操作不可恢复。')){localStorage.removeItem(CK_KEY);renderCheckin();}}
+renderCheckin();
+
+/* ========== 详情页 ========== */
+const detail=document.getElementById('detail');
+const dwrap=document.getElementById('dwrap');
+let curIdx=0;
+function openDetail(i){
+  curIdx=i;
+  const p=essence[i];
+  dwrap.innerHTML=`
+    <div class="dback" onclick="closeDetail()">← 返回精华列表</div>
+    <div class="dhead"><div class="dnum">${i+1}</div><h2>${p.t}</h2></div>
+    <div class="dlink">对应《唤醒心中的巨人》核心原理 · 书中案例详解</div>
+    <div class="dblock"><h4><span class="dot"></span>背景</h4><p>${p.bg}</p></div>
+    <div class="dblock"><h4><span class="dot"></span>经过</h4><p>${p.proc}</p></div>
+    <div class="dblock"><h4><span class="dot"></span>对应原理</h4><p>${p.pr}</p></div>
+    <div class="dblock dtake"><h4><span class="dot"></span>关键启示</h4><p>${p.ins}</p></div>
+    <div class="dblock dtake"><h4><span class="dot"></span>如何借鉴</h4><p>${p.ap}</p></div>
+    <div class="dnav">
+      <button class="prev" ${i===0?'disabled':''} onclick="openDetail(${i-1})">← 上一条：${i>0?essence[i-1].t:''}</button>
+      <button class="next" ${i===essence.length-1?'disabled':''} onclick="openDetail(${i+1})">下一条：${i<essence.length-1?essence[i+1].t:''} →</button>
+    </div>`;
+  detail.classList.add('show');
+  detail.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){
+  detail.classList.remove('show');
+  document.body.style.overflow='';
+}
+
+/* ========== 交互 ========== */
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+    window.scrollTo({top:document.querySelector('.nav').offsetTop-10,behavior:'smooth'});
+  });
+});
+function toggleMethod(head){
+  const m=head.parentElement, body=m.querySelector('.body'), open=m.classList.contains('open');
+  if(open){m.classList.remove('open');body.style.maxHeight=null;}
+  else{m.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';}
+}
+function toggleCase(el){
+  const card=el.closest('.point'), box=card.querySelector('.case'), open=card.classList.contains('open');
+  if(open){card.classList.remove('open');box.style.maxHeight=null;}
+  else{card.classList.add('open');box.style.maxHeight=box.scrollHeight+'px';}
+}
+function copyQuote(el,zh,en){
+  const text=`「${zh}」\n${en}`;
+  navigator.clipboard.writeText(text).then(()=>{
+    const old=el.textContent;el.textContent='✅ 已复制';
+    setTimeout(()=>el.textContent=old,1500);
+  });
+}
+function showRandom(){
+  const q=quotes[Math.floor(Math.random()*quotes.length)];
+  document.getElementById('randOut').textContent=`「${q.zh}」`;
+}
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('progress').style.width=((h.scrollTop)/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&detail.classList.contains('show'))closeDetail();});
+</script>
+</body>
+</html>
